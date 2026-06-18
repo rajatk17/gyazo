@@ -1,0 +1,113 @@
+{
+  "_comment": "Non-exhaustive subdomain-takeover service fingerprints for defensive detection. cname_patterns are substrings matched against the CNAME chain. fingerprints are substrings matched against the HTTP(S) response body that indicate an UNCLAIMED resource. nxdomain_vulnerable=true means a dangling (NXDOMAIN) target alone is a strong takeover indicator for this service. Modeled on the community can-i-take-over-xyz matrix; verify findings manually.",
+  "services": [
+    {
+      "service": "GitHub Pages",
+      "cname_patterns": ["github.io"],
+      "fingerprints": ["There isn't a GitHub Pages site here.", "For root URLs (like http://example.com/) you must provide an index.html file"],
+      "nxdomain_vulnerable": false
+    },
+    {
+      "service": "Amazon S3",
+      "cname_patterns": ["s3.amazonaws.com", "s3-website", ".s3."],
+      "fingerprints": ["NoSuchBucket", "The specified bucket does not exist"],
+      "nxdomain_vulnerable": false
+    },
+    {
+      "service": "Heroku",
+      "cname_patterns": ["herokuapp.com", "herokudns.com", "herokussl.com"],
+      "fingerprints": ["No such app", "herokucdn.com/error-pages/no-such-app.html"],
+      "nxdomain_vulnerable": false
+    },
+    {
+      "service": "Shopify",
+      "cname_patterns": ["myshopify.com"],
+      "fingerprints": ["Sorry, this shop is currently unavailable", "Only one step left!"],
+      "nxdomain_vulnerable": false
+    },
+    {
+      "service": "Fastly",
+      "cname_patterns": ["fastly.net"],
+      "fingerprints": ["Fastly error: unknown domain"],
+      "nxdomain_vulnerable": false
+    },
+    {
+      "service": "Pantheon",
+      "cname_patterns": ["pantheonsite.io"],
+      "fingerprints": ["The gods are wise, but do not know of the site which you seek.", "404 error unknown site!"],
+      "nxdomain_vulnerable": false
+    },
+    {
+      "service": "Tumblr",
+      "cname_patterns": ["domains.tumblr.com"],
+      "fingerprints": ["Whatever you were looking for doesn't currently exist at this address.", "There's nothing here."],
+      "nxdomain_vulnerable": false
+    },
+    {
+      "service": "Surge.sh",
+      "cname_patterns": ["surge.sh"],
+      "fingerprints": ["project not found"],
+      "nxdomain_vulnerable": false
+    },
+    {
+      "service": "Bitbucket",
+      "cname_patterns": ["bitbucket.io"],
+      "fingerprints": ["Repository not found"],
+      "nxdomain_vulnerable": false
+    },
+    {
+      "service": "Ghost",
+      "cname_patterns": ["ghost.io"],
+      "fingerprints": ["The thing you were looking for is no longer here, or never was"],
+      "nxdomain_vulnerable": false
+    },
+    {
+      "service": "Help Scout",
+      "cname_patterns": ["helpscoutdocs.com"],
+      "fingerprints": ["No settings were found for this company:"],
+      "nxdomain_vulnerable": false
+    },
+    {
+      "service": "Wordpress",
+      "cname_patterns": ["wordpress.com"],
+      "fingerprints": ["Do you want to register"],
+      "nxdomain_vulnerable": false
+    },
+    {
+      "service": "Cargo Collective",
+      "cname_patterns": ["cargocollective.com"],
+      "fingerprints": ["404 Not Found", "If you're moving your domain away from Cargo you must make this configuration through your registrar's DNS control panel."],
+      "nxdomain_vulnerable": false
+    },
+    {
+      "service": "Azure (cloudapp/trafficmanager/etc.)",
+      "cname_patterns": ["azurewebsites.net", "cloudapp.net", "cloudapp.azure.com", "trafficmanager.net", "blob.core.windows.net", "azureedge.net", "azure-api.net", "azurehdinsight.net"],
+      "fingerprints": ["404 Web Site not found", "The resource you are looking for has been removed"],
+      "nxdomain_vulnerable": true
+    },
+    {
+      "service": "Readme.io",
+      "cname_patterns": ["readme.io"],
+      "fingerprints": ["Project doesnt exist... yet!"],
+      "nxdomain_vulnerable": false
+    },
+    {
+      "service": "Tilda",
+      "cname_patterns": ["tilda.ws"],
+      "fingerprints": ["Please renew your subscription"],
+      "nxdomain_vulnerable": false
+    },
+    {
+      "service": "Netlify",
+      "cname_patterns": ["netlify.com", "netlify.app"],
+      "fingerprints": ["Not Found - Request ID"],
+      "nxdomain_vulnerable": false
+    },
+    {
+      "service": "Zendesk",
+      "cname_patterns": ["zendesk.com"],
+      "fingerprints": ["Help Center Closed"],
+      "nxdomain_vulnerable": false
+    }
+  ]
+}
